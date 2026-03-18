@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+<meta charset="UTF-8">
+<title>Controle de Atrasos</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>CONTROLE DE ATRASOS</h1>
+
+<input id="nome" placeholder="NOME DO ALUNO">
+
+<select id="serie" onchange="atualizarTurmas()">
+<option value="">SELECIONE A SÉRIE</option>
+<option value="1">1ª série</option>
+<option value="2">2ª série</option>
+<option value="3">3ª série</option>
+</select>
+
+<select id="turma">
+<option value="">SELECIONE A TURMA</option>
+</select>
+
+<input type="time" id="horario">
+
+<br>
+
+<button onclick="registrarAtraso()">REGISTRAR ATRASO</button>
+<button onclick="exportarCSV()">BAIXAR RELATÓRIO</button>
+
+<div class="total">
+Total de atrasos: <b id="total">0</b>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>NOME</th>
+<th>TURMA</th>
+<th>HORÁRIO</th>
+</tr>
+</thead>
+<tbody id="lista"></tbody>
+</table>
+
+<h2>GRÁFICO DE ATRASOS</h2>
+<canvas id="graficoDia"></canvas>
+
+</div>
+
+</body>
+</html>
